@@ -1,0 +1,1438 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn German with Bubu & Dudu — Kids A1 · A2 · B1 German Adventure!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fredoka: ['Fredoka', 'sans-serif'],
+            nunito: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            skyBg: '#E3F3FD',
+            plumDark: '#3E2563',
+            plumPrimary: '#5A3A8C',
+            plumLight: '#8E62D9',
+            berryPink: '#E55A9B',
+            pastelPink: '#FFD8EA',
+            sunnyGold: '#FFB82E',
+            pastelYellow: '#FFF3C4',
+            mintGreen: '#4CD98B',
+            coralRed: '#FF6B78',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #E3F3FD;
+      color: #3E2563;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Storybook Stitched Borders & Sticker Styles */
+    .sticker-card {
+      background: #FFFFFF;
+      border: 4px solid #3E2563;
+      border-radius: 1.75rem;
+      box-shadow: 0 8px 0 #3E2563, 0 15px 25px rgba(62, 37, 99, 0.12);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sticker-card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 0 #3E2563, 0 20px 30px rgba(62, 37, 99, 0.16);
+    }
+
+    .stitched-inner {
+      border: 2.5px dashed rgba(90, 58, 140, 0.25);
+      border-radius: 1.35rem;
+    }
+
+    .stitched-pink {
+      border: 2.5px dashed #E55A9B;
+    }
+
+    /* 3D Squishy Buttons */
+    .btn-squishy-pink {
+      background: linear-gradient(180deg, #F472B6 0%, #E55A9B 100%);
+      border: 3px solid #3E2563;
+      box-shadow: 0 6px 0 #3E2563;
+      color: white;
+      transition: all 0.15s ease;
+    }
+    .btn-squishy-pink:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #3E2563;
+      filter: brightness(1.04);
+    }
+    .btn-squishy-pink:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #3E2563;
+    }
+
+    .btn-squishy-yellow {
+      background: linear-gradient(180deg, #FFD15C 0%, #FFB82E 100%);
+      border: 3px solid #3E2563;
+      box-shadow: 0 6px 0 #3E2563;
+      color: #3E2563;
+      transition: all 0.15s ease;
+    }
+    .btn-squishy-yellow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #3E2563;
+    }
+    .btn-squishy-yellow:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #3E2563;
+    }
+
+    .btn-squishy-white {
+      background: #FFFFFF;
+      border: 3px solid #3E2563;
+      box-shadow: 0 5px 0 #3E2563;
+      color: #3E2563;
+      transition: all 0.15s ease;
+    }
+    .btn-squishy-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #3E2563;
+      background: #FFF9FC;
+    }
+    .btn-squishy-white:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #3E2563;
+    }
+
+    /* Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(8px) rotate(-2deg); }
+    }
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 4.5s ease-in-out infinite;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .flipped {
+      transform: rotateY(180deg);
+    }
+
+    /* German Flag Pill Accent */
+    .german-flag-gradient {
+      background: linear-gradient(90deg, #2D232E 0%, #2D232E 33%, #E63946 33%, #E63946 66%, #FFB703 66%, #FFB703 100%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E3F3FD;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8E62D9;
+      border-radius: 9999px;
+      border: 3px solid #E3F3FD;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-berryPink selection:text-white">
+
+  <!-- Decorative Floating Background Clouds & Stars -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- Top Left Star -->
+    <svg class="absolute top-28 left-8 w-10 h-10 text-sunnyGold animate-float opacity-80" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <!-- Top Right Heart -->
+    <svg class="absolute top-36 right-12 w-9 h-9 text-berryPink animate-float-reverse opacity-75" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+    <!-- Mid Left Purple Heart -->
+    <svg class="absolute top-[45%] left-6 w-8 h-8 text-plumLight animate-float-reverse opacity-60" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+    <!-- Bottom Right Star -->
+    <svg class="absolute bottom-40 right-10 w-12 h-12 text-sunnyGold animate-float opacity-75" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+  </div>
+
+  <!-- FLOATING STICKER NAVBAR -->
+  <header class="sticky top-3 z-50 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <nav class="bg-white/95 backdrop-blur-md border-4 border-plumDark rounded-full px-4 sm:px-6 py-2.5 shadow-[0_6px_0_#3E2563] flex items-center justify-between">
+      <!-- Brand Identity with Official Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-plumDark overflow-hidden shadow-sm group-hover:scale-105 transition-transform bg-skyBg shrink-0">
+          <img 
+            src="https://www.designarena.ai/u/4d783cda-2db7-472f-a876-05f0220f10f7" 
+            alt="Learn German with Bubu & Dudu Logo" 
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-fredoka font-bold text-lg sm:text-xl text-plumDark tracking-tight leading-none">
+              Bubu & Dudu
+            </span>
+            <span class="hidden sm:inline-block text-xs font-bold uppercase px-2 py-0.5 rounded-full bg-pastelYellow border-2 border-plumDark text-plumDark">
+              Deutsch
+            </span>
+          </div>
+          <p class="text-xs font-bold text-berryPink">Kids German A1 • A2 • B1</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-1 lg:gap-2 font-fredoka font-semibold text-base">
+        <a href="#levels" class="px-4 py-2 rounded-full hover:bg-pastelPink/60 text-plumDark transition-colors flex items-center gap-1.5">
+          <span>🏰</span> Levels
+        </a>
+        <a href="#soundboard" class="px-4 py-2 rounded-full hover:bg-pastelYellow/80 text-plumDark transition-colors flex items-center gap-1.5">
+          <span>🔊</span> Speak & Listen
+        </a>
+        <a href="#meet-bears" class="px-4 py-2 rounded-full hover:bg-skyBg text-plumDark transition-colors flex items-center gap-1.5">
+          <span>🐼</span> Meet the Bears
+        </a>
+        <a href="#parents" class="px-4 py-2 rounded-full hover:bg-purple-100 text-plumDark transition-colors flex items-center gap-1.5">
+          <span>🛡️</span> Parents
+        </a>
+      </div>
+
+      <!-- Right Actions: Star Jar Counter & CTA -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Star Reward Counter -->
+        <button 
+          onclick="triggerStarCelebration()"
+          title="Your Star Rewards! Click to celebrate!"
+          class="flex items-center gap-1.5 bg-pastelYellow border-3 border-plumDark px-3 py-1.5 rounded-full font-fredoka font-bold text-plumDark shadow-[0_3px_0_#3E2563] hover:scale-105 active:scale-95 transition-transform"
+          style="border-width: 3px;"
+        >
+          <span class="text-lg">⭐</span>
+          <span id="starCountDisplay" class="text-sm sm:text-base">12</span>
+        </button>
+
+        <!-- Start Free Trial Modal Trigger -->
+        <button 
+          onclick="openLessonModal()"
+          class="btn-squishy-pink px-4 sm:px-5 py-2 rounded-full font-fredoka font-bold text-sm sm:text-base flex items-center gap-1.5"
+        >
+          <span>Play Mini-Quiz</span>
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button 
+          id="mobileMenuBtn"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 rounded-full border-2 border-plumDark bg-skyBg text-plumDark"
+          aria-label="Open Menu"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden mt-2 bg-white border-4 border-plumDark rounded-3xl p-4 shadow-[0_8px_0_#3E2563]">
+      <div class="flex flex-col gap-2 font-fredoka font-semibold text-lg">
+        <a href="#levels" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-pastelPink/50 flex items-center gap-2">
+          <span>🏰</span> Learning Levels (A1 · A2 · B1)
+        </a>
+        <a href="#soundboard" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-pastelYellow/70 flex items-center gap-2">
+          <span>🔊</span> Talking German Flashcards
+        </a>
+        <a href="#meet-bears" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-skyBg flex items-center gap-2">
+          <span>🐼</span> Meet Bubu & Dudu
+        </a>
+        <a href="#parents" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-purple-100 flex items-center gap-2">
+          <span>🛡️</span> For Parents & Teachers
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="relative z-10 pt-8 pb-16 md:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      
+      <!-- Left Column: Story Copy & Actions -->
+      <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+        
+        <!-- Stitched Pill Badge -->
+        <div class="inline-flex items-center gap-2.5 bg-white border-3 border-plumDark px-4 py-2 rounded-full shadow-[0_4px_0_#3E2563]" style="border-width: 3px;">
+          <span class="w-6 h-4 rounded-sm german-flag-gradient inline-block border border-plumDark"></span>
+          <span class="font-fredoka font-bold text-sm sm:text-base text-plumPrimary">
+            Hallo Freunde! Ages 4–11 • CEFR A1, A2 & B1
+          </span>
+          <span class="bg-pastelPink text-berryPink text-xs font-extrabold px-2.5 py-0.5 rounded-full border border-berryPink">
+            100% Kid-Safe
+          </span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="font-fredoka font-bold text-4xl sm:text-5xl xl:text-6xl text-plumDark leading-[1.12] tracking-tight">
+          Learn <span class="text-plumPrimary underline decoration-wavy decoration-berryPink decoration-4 underline-offset-8">German</span> on a Magical Storybook Quest with <span class="text-berryPink">Bubu & Dudu!</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-lg sm:text-xl text-plumDark/85 font-semibold max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          From the <strong class="text-plumPrimary">Brandenburg Gate</strong> to fairy-tale castles! Read interactive picture books, practice real German pronunciation, and collect golden stars with your favorite panda and teddy bear pals.
+        </p>
+
+        <!-- Interactive Greeting Bubble Bar -->
+        <div class="bg-white/90 border-3 border-plumDark rounded-2xl p-3 sm:p-4 max-w-xl mx-auto lg:mx-0 shadow-[0_5px_0_#3E2563]" style="border-width: 3px;">
+          <div class="flex flex-wrap items-center justify-center lg:justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button 
+                onclick="speakGerman('Hallo! Ich bin Bubu. Lass uns Deutsch lernen!', 'Hello! I am Bubu. Let\'s learn German!')"
+                class="w-12 h-12 rounded-2xl bg-sunnyGold border-2 border-plumDark flex items-center justify-center shadow-[0_3px_0_#3E2563] hover:scale-105 active:scale-95 transition-transform shrink-0"
+                aria-label="Hear Bubu Speak German"
+              >
+                <i data-lucide="volume-2" class="w-6 h-6 text-plumDark"></i>
+              </button>
+              <div class="text-left">
+                <p id="heroPhraseDe" class="font-fredoka font-bold text-base sm:text-lg text-plumDark">
+                  "Hallo! Lass uns Deutsch lernen!"
+                </p>
+                <p id="heroPhraseEn" class="text-xs sm:text-sm font-bold text-berryPink">
+                  Tap the speaker to hear German! 🔊
+                </p>
+              </div>
+            </div>
+            <button 
+              onclick="cycleHeroPhrase()"
+              class="text-xs font-fredoka font-bold bg-skyBg hover:bg-pastelPink px-3 py-1.5 rounded-xl border-2 border-plumDark transition-colors"
+            >
+              Next Phrase ↻
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary & Secondary CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <a 
+            href="#soundboard" 
+            class="w-full sm:w-auto btn-squishy-pink px-8 py-4 rounded-full font-fredoka font-bold text-xl flex items-center justify-center gap-3"
+          >
+            <span>Start First Lesson Free</span>
+            <i data-lucide="book-open" class="w-6 h-6"></i>
+          </a>
+
+          <button 
+            onclick="openLessonModal()"
+            class="w-full sm:w-auto btn-squishy-yellow px-7 py-4 rounded-full font-fredoka font-bold text-xl flex items-center justify-center gap-2.5"
+          >
+            <span>🎯 Play Word Game</span>
+          </button>
+        </div>
+
+        <!-- Trust Highlights -->
+        <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm font-bold text-plumDark/80">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-mintGreen border-2 border-plumDark flex items-center justify-center text-xs">✓</span>
+            <span>Native Voice Actors</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-sunnyGold border-2 border-plumDark flex items-center justify-center text-xs">★</span>
+            <span>300+ Illustrated Stories</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-pastelPink border-2 border-plumDark flex items-center justify-center text-xs">♥</span>
+            <span>Zero Ads Ever</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Supplied Logo Centerpiece with Interactive Stickers -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-[460px] flex items-center justify-center">
+          
+          <!-- Soft Rainbow Aura Glow Behind Logo -->
+          <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-berryPink/30 via-sunnyGold/30 to-plumLight/30 blur-2xl -z-10"></div>
+
+          <!-- Floating Clickable German Word Sticker: Top Left -->
+          <button 
+            onclick="speakGerman('Das Buch', 'The Book')"
+            class="absolute -top-3 -left-2 sm:left-0 z-20 bg-white border-3 border-plumDark px-3.5 py-2 rounded-2xl shadow-[0_5px_0_#3E2563] animate-float hover:scale-110 transition-transform flex items-center gap-2"
+            style="border-width: 3px;"
+          >
+            <span class="text-xl">📘</span>
+            <div class="text-left">
+              <p class="font-fredoka font-bold text-sm text-plumDark leading-none">Das Buch</p>
+              <p class="text-[11px] font-bold text-berryPink">Tap to hear 🔊</p>
+            </div>
+          </button>
+
+          <!-- Floating Clickable German Word Sticker: Top Right -->
+          <button 
+            onclick="speakGerman('Der Regenbogen', 'The Rainbow')"
+            class="absolute -top-2 -right-2 sm:right-0 z-20 bg-pastelYellow border-3 border-plumDark px-3.5 py-2 rounded-2xl shadow-[0_5px_0_#3E2563] animate-float-reverse hover:scale-110 transition-transform flex items-center gap-2"
+            style="border-width: 3px;"
+          >
+            <span class="text-xl">🌈</span>
+            <div class="text-left">
+              <p class="font-fredoka font-bold text-sm text-plumDark leading-none">Der Regenbogen</p>
+              <p class="text-[11px] font-bold text-plumPrimary">The Rainbow 🔊</p>
+            </div>
+          </button>
+
+          <!-- THE SUPPLIED LOGO IMAGE -->
+          <div class="relative p-2.5 sm:p-3 bg-white rounded-full border-4 border-plumDark shadow-[0_14px_0_#3E2563,0_25px_40px_rgba(62,37,99,0.2)] group">
+            <img 
+              src="https://www.designarena.ai/u/4d783cda-2db7-472f-a876-05f0220f10f7" 
+              alt="Learn German with Bubu & Dudu Official Emblem" 
+              class="w-full h-auto rounded-full select-none transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
+
+          <!-- Floating Clickable German Word Sticker: Bottom Left -->
+          <button 
+            onclick="speakGerman('Der Panda und der Bär', 'The Panda and the Bear')"
+            class="absolute -bottom-4 left-2 sm:left-4 z-20 bg-pastelPink border-3 border-plumDark px-4 py-2 rounded-2xl shadow-[0_5px_0_#3E2563] animate-float-reverse hover:scale-110 transition-transform flex items-center gap-2"
+            style="border-width: 3px;"
+          >
+            <span class="text-xl">🐼🐻</span>
+            <div class="text-left">
+              <p class="font-fredoka font-bold text-sm text-plumDark leading-none">Beste Freunde</p>
+              <p class="text-[11px] font-bold text-berryPink">Best Friends 🔊</p>
+            </div>
+          </button>
+
+          <!-- Floating Level Badge Sticker: Bottom Right -->
+          <a 
+            href="#levels"
+            class="absolute -bottom-3 right-2 sm:right-4 z-20 bg-plumPrimary text-white border-3 border-plumDark px-4 py-2 rounded-2xl shadow-[0_5px_0_#3E2563] animate-float hover:scale-110 transition-transform flex items-center gap-2"
+            style="border-width: 3px;"
+          >
+            <span class="text-lg">🏰</span>
+            <div class="text-left">
+              <p class="font-fredoka font-bold text-sm leading-none">A1 • A2 • B1</p>
+              <p class="text-[11px] font-bold text-pastelYellow">Explore Map →</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLOUD WAVE DIVIDER -->
+  <div class="w-full overflow-hidden leading-none">
+    <svg class="relative block w-full h-12 sm:h-16 text-white" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+      <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"></path>
+    </svg>
+  </div>
+
+  <!-- SECTION 1: INTERACTIVE A1 • A2 • B1 LEVEL EXPLORER (Directly matching the book in the logo!) -->
+  <section id="levels" class="bg-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <div class="inline-flex items-center gap-2 bg-pastelPink border-2 border-plumDark px-4 py-1.5 rounded-full font-fredoka font-bold text-sm text-plumDark mb-3">
+          <span>📖</span> Inside Bubu & Dudu's Blue German Book
+        </div>
+        <h2 class="font-fredoka font-bold text-3xl sm:text-5xl text-plumDark">
+          Choose Your German Adventure Level
+        </h2>
+        <p class="mt-3 text-base sm:text-lg text-plumDark/80 font-semibold">
+          Just like on Bubu & Dudu's book cover, our curriculum follows official <strong class="text-plumPrimary">A1, A2, and B1</strong> milestones broken into playful bite-sized quests.
+        </p>
+      </div>
+
+      <!-- Interactive Level Selector Tabs -->
+      <div class="flex flex-wrap justify-center gap-3 sm:gap-5 mb-10" role="tablist">
+        <button 
+          onclick="switchLevel('A1')"
+          id="tab-A1"
+          class="level-tab active-tab px-6 sm:px-8 py-4 rounded-3xl font-fredoka font-bold text-lg sm:text-xl border-4 border-plumDark shadow-[0_6px_0_#3E2563] transition-all flex items-center gap-3 bg-sunnyGold text-plumDark"
+        >
+          <span class="w-10 h-10 rounded-2xl bg-white border-2 border-plumDark flex items-center justify-center text-lg">🌱</span>
+          <div class="text-left">
+            <div class="leading-none">Level A1</div>
+            <div class="text-xs font-nunito font-extrabold opacity-85">Little Explorers (Ages 4–6)</div>
+          </div>
+        </button>
+
+        <button 
+          onclick="switchLevel('A2')"
+          id="tab-A2"
+          class="level-tab px-6 sm:px-8 py-4 rounded-3xl font-fredoka font-bold text-lg sm:text-xl border-4 border-plumDark shadow-[0_6px_0_#3E2563] transition-all flex items-center gap-3 bg-white hover:bg-pastelPink/40 text-plumDark"
+        >
+          <span class="w-10 h-10 rounded-2xl bg-pastelPink border-2 border-plumDark flex items-center justify-center text-lg">🏛️</span>
+          <div class="text-left">
+            <div class="leading-none">Level A2</div>
+            <div class="text-xs font-nunito font-extrabold opacity-85">Berlin Travelers (Ages 7–9)</div>
+          </div>
+        </button>
+
+        <button 
+          onclick="switchLevel('B1')"
+          id="tab-B1"
+          class="level-tab px-6 sm:px-8 py-4 rounded-3xl font-fredoka font-bold text-lg sm:text-xl border-4 border-plumDark shadow-[0_6px_0_#3E2563] transition-all flex items-center gap-3 bg-white hover:bg-purple-100 text-plumDark"
+        >
+          <span class="w-10 h-10 rounded-2xl bg-purple-200 border-2 border-plumDark flex items-center justify-center text-lg">🏰</span>
+          <div class="text-left">
+            <div class="leading-none">Level B1</div>
+            <div class="text-xs font-nunito font-extrabold opacity-85">Castle Storytellers (Ages 9–11)</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Dynamic Level Showcase Card -->
+      <div id="levelContentContainer" class="sticker-card p-6 sm:p-10 bg-skyBg/50">
+        <!-- Populated dynamically by JS on load and tab click -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: TALKING GERMAN FLASHCARD SOUNDBOARD -->
+  <section id="soundboard" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    
+    <!-- Header & Category Filter -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-pastelYellow border-2 border-plumDark px-4 py-1.5 rounded-full font-fredoka font-bold text-sm text-plumDark mb-3 shadow-[0_3px_0_#3E2563]">
+          <span>🔊</span> Tap Any Card to Flip & Hear German!
+        </div>
+        <h2 class="font-fredoka font-bold text-3xl sm:text-5xl text-plumDark">
+          Bubu & Dudu's Talking Word Cards
+        </h2>
+        <p class="mt-2 text-base sm:text-lg text-plumDark/80 font-semibold">
+          Practice real German pronunciation! Every card you flip earns you a <strong class="text-berryPink">+1 Golden Star ⭐</strong>.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterCards('all')" data-cat="all" class="cat-btn bg-berryPink text-white border-3 border-plumDark px-4 py-2 rounded-full font-fredoka font-bold text-sm shadow-[0_4px_0_#3E2563]" style="border-width: 3px;">
+          All Words (8)
+        </button>
+        <button onclick="filterCards('animals')" data-cat="animals" class="cat-btn bg-white text-plumDark border-3 border-plumDark px-4 py-2 rounded-full font-fredoka font-bold text-sm shadow-[0_4px_0_#3E2563]" style="border-width: 3px;">
+          🐾 Tiere (Animals)
+        </button>
+        <button onclick="filterCards('treats')" data-cat="treats" class="cat-btn bg-white text-plumDark border-3 border-plumDark px-4 py-2 rounded-full font-fredoka font-bold text-sm shadow-[0_4px_0_#3E2563]" style="border-width: 3px;">
+          🥨 Essen (Treats)
+        </button>
+        <button onclick="filterCards('magic')" data-cat="magic" class="cat-btn bg-white text-plumDark border-3 border-plumDark px-4 py-2 rounded-full font-fredoka font-bold text-sm shadow-[0_4px_0_#3E2563]" style="border-width: 3px;">
+          🏰 Märchen (Storybook)
+        </button>
+      </div>
+    </div>
+
+    <!-- Flashcard Grid -->
+    <div id="flashcardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Rendered via JavaScript -->
+    </div>
+
+    <!-- Bottom Interactive Banner: Test What You Learned -->
+    <div class="mt-12 sticker-card bg-gradient-to-r from-plumPrimary via-plumLight to-berryPink p-6 sm:p-8 text-white">
+      <div class="stitched-inner border-white/40 p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-5 text-center md:text-left flex-col sm:flex-row">
+          <img 
+            src="https://www.designarena.ai/u/4d783cda-2db7-472f-a876-05f0220f10f7" 
+            alt="Bubu and Dudu" 
+            class="w-20 h-20 rounded-full border-4 border-white shadow-md shrink-0 bg-skyBg"
+          />
+          <div>
+            <span class="bg-sunnyGold text-plumDark font-fredoka font-bold text-xs uppercase px-3 py-1 rounded-full border-2 border-plumDark">
+              Interactive Challenge
+            </span>
+            <h3 class="font-fredoka font-bold text-2xl sm:text-3xl mt-1">
+              Ready for Bubu & Dudu's 3-Question Quiz?
+            </h3>
+            <p class="text-white/90 font-semibold text-sm sm:text-base">
+              Win a special German Superstar Certificate and +10 Golden Stars!
+            </p>
+          </div>
+        </div>
+        <button 
+          onclick="openLessonModal()"
+          class="btn-squishy-yellow px-7 py-4 rounded-full font-fredoka font-bold text-lg shrink-0 flex items-center gap-2"
+        >
+          <span>Play Quiz Now</span>
+          <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MEET BUBU & DUDU + THEIR GERMAN WORLD -->
+  <section id="meet-bears" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-y-4 border-plumDark relative z-10">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 bg-skyBg border-2 border-plumDark px-4 py-1.5 rounded-full font-fredoka font-bold text-sm text-plumDark mb-3">
+          <span>🐼❤️🐻</span> Your Study Buddies
+        </div>
+        <h2 class="font-fredoka font-bold text-3xl sm:text-5xl text-plumDark">
+          Meet Bubu & Dudu!
+        </h2>
+        <p class="mt-3 text-base sm:text-lg text-plumDark/80 font-semibold">
+          Learning a new language is way more fun when you have two cuddly best friends cheering you on every step of the way.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        
+        <!-- Bubu the Panda Card -->
+        <div class="sticker-card sticker-card-hover bg-pastelPink/35 p-6 sm:p-8 flex flex-col justify-between">
+          <div class="stitched-inner stitched-pink p-6 bg-white/80 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-16 h-16 rounded-2xl bg-plumPrimary border-3 border-plumDark flex items-center justify-center text-4xl shadow-[0_4px_0_#3E2563]" style="border-width: 3px;">
+                    🐼
+                  </div>
+                  <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pastelPink text-berryPink border border-berryPink">
+                      Grammar & Story Guide
+                    </span>
+                    <h3 class="font-fredoka font-bold text-2xl sm:text-3xl text-plumDark mt-1">
+                      Bubu the Panda
+                    </h3>
+                  </div>
+                </div>
+                <button 
+                  onclick="speakGerman('Hallo! Ich bin Bubu. Ich liebe Bücher und Erdbeerkuchen!', 'Hello! I am Bubu. I love books and strawberry cake!')"
+                  class="btn-squishy-white p-3 rounded-2xl shrink-0"
+                  title="Hear Bubu's Voice"
+                >
+                  <i data-lucide="volume-2" class="w-5 h-5 text-berryPink"></i>
+                </button>
+              </div>
+
+              <p class="text-plumDark/85 font-semibold text-base leading-relaxed mb-6">
+                Curious, cheerful, and always holding the big blue German book! Bubu helps kids master <strong class="text-plumPrimary">der, die, das</strong> through silly rhymes, color-coded picture clues, and bedtime fairy tales.
+              </p>
+            </div>
+
+            <div class="bg-pastelPink/50 rounded-2xl p-4 border-2 border-plumDark space-y-2 text-sm font-bold">
+              <div class="flex justify-between">
+                <span class="text-plumDark/70">Favorite German Word:</span>
+                <button onclick="speakGerman('Der Regenbogen', 'The Rainbow')" class="text-plumPrimary underline flex items-center gap-1">
+                  Der Regenbogen (Rainbow) 🔊
+                </button>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-plumDark/70">Favorite Spot in Germany:</span>
+                <span class="text-plumDark">🏛️ Brandenburger Tor (Berlin)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-plumDark/70">Superpower:</span>
+                <span class="text-berryPink">Making hard words super easy!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dudu the Teddy Bear Card -->
+        <div class="sticker-card sticker-card-hover bg-pastelYellow/50 p-6 sm:p-8 flex flex-col justify-between">
+          <div class="stitched-inner p-6 bg-white/80 h-full flex flex-col justify-between" style="border-color: #FFB82E;">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-16 h-16 rounded-2xl bg-sunnyGold border-3 border-plumDark flex items-center justify-center text-4xl shadow-[0_4px_0_#3E2563]" style="border-width: 3px;">
+                    🐻
+                  </div>
+                  <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pastelYellow text-plumDark border border-plumDark">
+                      Songs & Pronunciation Pal
+                    </span>
+                    <h3 class="font-fredoka font-bold text-2xl sm:text-3xl text-plumDark mt-1">
+                      Dudu the Bear
+                    </h3>
+                  </div>
+                </div>
+                <button 
+                  onclick="speakGerman('Guten Tag! Ich bin Dudu. Hast du eine Brezel für mich?', 'Good day! I am Dudu. Do you have a pretzel for me?')"
+                  class="btn-squishy-white p-3 rounded-2xl shrink-0"
+                  title="Hear Dudu's Voice"
+                >
+                  <i data-lucide="volume-2" class="w-5 h-5 text-sunnyGold"></i>
+                </button>
+              </div>
+
+              <p class="text-plumDark/85 font-semibold text-base leading-relaxed mb-6">
+                Warm, giggly, and always hungry for warm German pretzels! Dudu leads the <strong class="text-plumPrimary">Sing-Along & Speak Out Loud</strong> games so kids build confidence speaking German from day one.
+              </p>
+            </div>
+
+            <div class="bg-pastelYellow/70 rounded-2xl p-4 border-2 border-plumDark space-y-2 text-sm font-bold">
+              <div class="flex justify-between">
+                <span class="text-plumDark/70">Favorite German Word:</span>
+                <button onclick="speakGerman('Die Brezel', 'The Pretzel')" class="text-plumPrimary underline flex items-center gap-1">
+                  Die Brezel (Pretzel) 🔊
+                </button>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-plumDark/70">Favorite Spot in Germany:</span>
+                <span class="text-plumDark">🏰 Neuschwanstein Fairy Castle</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-plumDark/70">Superpower:</span>
+                <span class="text-plumPrimary">Giving giant bear hugs & stars!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: FOR PARENTS & TEACHERS (Curriculum & Pricing Plans) -->
+  <section id="parents" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 bg-white border-2 border-plumDark px-4 py-1.5 rounded-full font-fredoka font-bold text-sm text-plumDark mb-3 shadow-[0_3px_0_#3E2563]">
+        <span>🛡️</span> Built with Early-Childhood German Educators
+      </div>
+      <h2 class="font-fredoka font-bold text-3xl sm:text-5xl text-plumDark">
+        Why Parents Love Bubu & Dudu
+      </h2>
+      <p class="mt-3 text-base sm:text-lg text-plumDark/80 font-semibold">
+        Designed around the European <strong class="text-plumPrimary">CEFR A1–B1</strong> framework for young learners—combining screen-time safety with printable offline activity books.
+      </p>
+    </div>
+
+    <!-- 3 Value Pillars -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <div class="sticker-card p-6 bg-white">
+        <div class="w-14 h-14 rounded-2xl bg-pastelPink border-3 border-plumDark flex items-center justify-center text-2xl mb-4 shadow-[0_4px_0_#3E2563]" style="border-width: 3px;">
+          🎯
+        </div>
+        <h3 class="font-fredoka font-bold text-xl text-plumDark mb-2">
+          15-Minute Daily Quests
+        </h3>
+        <p class="text-plumDark/80 font-semibold text-sm leading-relaxed">
+          Short, high-retention lessons prevent screen fatigue while building an automatic daily German habit through stories and songs.
+        </p>
+      </div>
+
+      <div class="sticker-card p-6 bg-white">
+        <div class="w-14 h-14 rounded-2xl bg-pastelYellow border-3 border-plumDark flex items-center justify-center text-2xl mb-4 shadow-[0_4px_0_#3E2563]" style="border-width: 3px;">
+          🖨️
+        </div>
+        <h3 class="font-fredoka font-bold text-xl text-plumDark mb-2">
+          Printable Coloring & Workbooks
+        </h3>
+        <p class="text-plumDark/80 font-semibold text-sm leading-relaxed">
+          Every chapter includes downloadable Bubu & Dudu German coloring pages, handwriting sheets, and sticker charts for offline learning.
+        </p>
+      </div>
+
+      <div class="sticker-card p-6 bg-white">
+        <div class="w-14 h-14 rounded-2xl bg-mintGreen/40 border-3 border-plumDark flex items-center justify-center text-2xl mb-4 shadow-[0_4px_0_#3E2563]" style="border-width: 3px;">
+          🔒
+        </div>
+        <h3 class="font-fredoka font-bold text-xl text-plumDark mb-2">
+          100% Kid-Safe & Ad-Free
+        </h3>
+        <p class="text-plumDark/80 font-semibold text-sm leading-relaxed">
+          COPPA & GDPR-K compliant. Zero external links, zero pop-up ads, and weekly parent progress reports delivered to your inbox.
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Family Membership Signup Card -->
+    <div class="sticker-card bg-white p-6 sm:p-10 max-w-4xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="bg-pastelYellow border-2 border-plumDark px-3 py-1 rounded-full font-fredoka font-bold text-xs text-plumDark">
+            🎁 Free Starter Pack Included
+          </span>
+          <h3 class="font-fredoka font-bold text-2xl sm:text-4xl text-plumDark">
+            Get Bubu & Dudu's Free Printable A1 German Starter Storybook!
+          </h3>
+          <p class="text-plumDark/80 font-semibold text-base">
+            Enter your email to download our 24-page illustrated PDF workbook + unlock 14 days of full access to A1, A2, and B1 interactive stories.
+          </p>
+          <form id="parentForm" onsubmit="handleParentSignup(event)" class="space-y-3 pt-2">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input 
+                type="email" 
+                id="parentEmail"
+                required
+                placeholder="Parent's email address..." 
+                class="flex-1 px-5 py-3.5 rounded-full border-3 border-plumDark font-semibold text-plumDark focus:outline-none focus:ring-4 focus:ring-berryPink/30"
+                style="border-width: 3px;"
+              />
+              <button 
+                type="submit"
+                class="btn-squishy-pink px-7 py-3.5 rounded-full font-fredoka font-bold text-base shrink-0"
+              >
+                Send Free Storybook ✨
+              </button>
+            </div>
+            <p id="formFeedback" class="text-xs font-bold text-plumPrimary hidden"></p>
+          </form>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col items-center text-center bg-skyBg/70 p-6 rounded-3xl border-3 border-plumDark" style="border-width: 3px;">
+          <img 
+            src="https://www.designarena.ai/u/4d783cda-2db7-472f-a876-05f0220f10f7" 
+            alt="Learn German with Bubu & Dudu" 
+            class="w-32 h-32 rounded-full border-4 border-plumDark shadow-md mb-3"
+          />
+          <div class="font-fredoka font-bold text-lg text-plumDark">
+            "Tschüss Langeweile!"
+          </div>
+          <p class="text-xs font-bold text-berryPink mb-3">
+            ("Goodbye boredom!")
+          </p>
+          <div class="text-xs font-bold text-plumDark/80 bg-white px-3 py-2 rounded-xl border-2 border-plumDark w-full">
+            ⭐ Rated 4.9/5 by 12,400+ Families
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-plumDark text-white pt-14 pb-10 px-4 sm:px-6 lg:px-8 border-t-4 border-plumDark relative z-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+        
+        <!-- Logo & Tagline -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <img 
+              src="https://www.designarena.ai/u/4d783cda-2db7-472f-a876-05f0220f10f7" 
+              alt="Learn German with Bubu & Dudu Logo" 
+              class="w-16 h-16 rounded-full border-3 border-white bg-skyBg"
+              style="border-width: 3px;"
+            />
+            <div>
+              <h4 class="font-fredoka font-bold text-2xl text-white">
+                Learn German with Bubu & Dudu
+              </h4>
+              <p class="text-sm font-bold text-pastelPink">
+                Playful German A1 • A2 • B1 for Kids
+              </p>
+            </div>
+          </div>
+          <p class="text-sm text-white/80 max-w-sm leading-relaxed font-medium">
+            Making German vocabulary, pronunciation, and storytelling magical for children around the world.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-2.5">
+          <h5 class="font-fredoka font-bold text-lg text-sunnyGold">Learning World</h5>
+          <ul class="space-y-2 text-sm font-semibold text-white/85">
+            <li><a href="#levels" onclick="switchLevel('A1')" class="hover:text-pastelPink transition-colors">🌱 Level A1 (Beginners)</a></li>
+            <li><a href="#levels" onclick="switchLevel('A2')" class="hover:text-pastelPink transition-colors">🏛️ Level A2 (Elementary)</a></li>
+            <li><a href="#levels" onclick="switchLevel('B1')" class="hover:text-pastelPink transition-colors">🏰 Level B1 (Intermediate)</a></li>
+            <li><a href="#soundboard" class="hover:text-pastelPink transition-colors">🔊 Talking Word Cards</a></li>
+          </ul>
+        </div>
+
+        <!-- Parents & Schools -->
+        <div class="md:col-span-4 space-y-2.5">
+          <h5 class="font-fredoka font-bold text-lg text-sunnyGold">Try a Quick German Phrase</h5>
+          <p class="text-xs text-white/80 font-medium mb-2">
+            Click below to hear Bubu & Dudu say goodnight in German:
+          </p>
+          <button 
+            onclick="speakGerman('Gute Nacht und schlaf gut! Bis morgen!', 'Good night and sleep well! See you tomorrow!')"
+            class="bg-white/10 hover:bg-white/20 border-2 border-white/30 px-4 py-2.5 rounded-2xl text-left flex items-center gap-3 transition-colors w-full"
+          >
+            <span class="text-2xl">🌙</span>
+            <div>
+              <div class="font-fredoka font-bold text-sm text-white">"Gute Nacht! Bis morgen!"</div>
+              <div class="text-xs text-pastelYellow">Good night! See you tomorrow! 🔊</div>
+            </div>
+          </button>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/70 font-semibold gap-4">
+        <p>© 2025 Learn German with Bubu & Dudu. Crafted with 💖 for young language explorers.</p>
+        <div class="flex gap-6">
+          <a href="#parents" class="hover:text-white">Kid-Safe Privacy</a>
+          <a href="#parents" class="hover:text-white">Parent Guide</a>
+          <a href="#top" class="hover:text-white">Back to Top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE MINI-QUIZ MODAL -->
+  <div id="quizModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plumDark/70 backdrop-blur-sm p-4">
+    <div class="sticker-card bg-white w-full max-w-xl p-6 sm:p-8 relative animate-bounce-once">
+      
+      <!-- Close Modal Button -->
+      <button 
+        onclick="closeLessonModal()"
+        class="absolute top-4 right-4 w-10 h-10 rounded-full bg-pastelPink border-2 border-plumDark flex items-center justify-center text-plumDark font-bold hover:scale-105 transition-transform"
+        aria-label="Close Quiz"
+      >
+        ✕
+      </button>
+
+      <!-- Modal Header -->
+      <div class="flex items-center gap-3.5 mb-6">
+        <img 
+          src="https://www.designarena.ai/u/4d783cda-2db7-472f-a876-05f0220f10f7" 
+          alt="Bubu & Dudu" 
+          class="w-14 h-14 rounded-full border-3 border-plumDark bg-skyBg"
+          style="border-width: 3px;"
+        />
+        <div>
+          <span id="quizStepBadge" class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-pastelYellow border border-plumDark text-plumDark">
+            Question 1 of 3
+          </span>
+          <h3 class="font-fredoka font-bold text-2xl text-plumDark">
+            Bubu & Dudu's German Mini-Quiz!
+          </h3>
+        </div>
+      </div>
+
+      <!-- Quiz Question Body -->
+      <div id="quizBody" class="space-y-5">
+        <!-- Dynamically rendered by JS -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FLOATING AUDIO TOAST NOTIFICATION -->
+  <div id="speechToast" class="fixed bottom-5 right-5 z-50 hidden bg-white border-4 border-plumDark rounded-2xl px-4 py-3 shadow-[0_6px_0_#3E2563] items-center gap-3 max-w-xs">
+    <div class="w-10 h-10 rounded-xl bg-sunnyGold border-2 border-plumDark flex items-center justify-center text-xl shrink-0">
+      🔊
+    </div>
+    <div>
+      <p id="toastDe" class="font-fredoka font-bold text-sm text-plumDark leading-tight"></p>
+      <p id="toastEn" class="text-xs font-bold text-berryPink"></p>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: SPEECH SYNTHESIS, LEVEL TABS, FLASHCARDS & MINI-QUIZ -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Star Counter State
+    let starCount = 12;
+
+    function addStars(amount) {
+      starCount += amount;
+      const el = document.getElementById('starCountDisplay');
+      el.textContent = starCount;
+      el.parentElement.classList.add('scale-125');
+      setTimeout(() => el.parentElement.classList.remove('scale-125'), 300);
+    }
+
+    function triggerStarCelebration() {
+      confetti({
+        particleCount: 55,
+        spread: 60,
+        origin: { y: 0.7 }
+      });
+      speakGerman('Super gemacht! Du bist ein Stern!', 'Great job! You are a star!');
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Web Speech API German Pronunciation Helper + Visual Toast
+    let toastTimeout;
+    function speakGerman(germanText, englishTranslation = '') {
+      // Show floating speech bubble toast
+      const toast = document.getElementById('speechToast');
+      document.getElementById('toastDe').textContent = germanText;
+      document.getElementById('toastEn').textContent = englishTranslation;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3600);
+
+      // Speak using browser's German TTS if available
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(germanText);
+        utterance.lang = 'de-DE';
+        utterance.rate = 0.92; // Friendly kid-paced speed
+        utterance.pitch = 1.15; // Cheerful storybook tone
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // Hero Greeting Phrase Cycler
+    const heroPhrases = [
+      { de: '"Hallo! Lass uns Deutsch lernen!"', en: 'Hello! Let\'s learn German! 🔊', speech: 'Hallo! Lass uns Deutsch lernen!' },
+      { de: '"Guten Morgen, liebe Freunde!"', en: 'Good morning, dear friends! ☀️', speech: 'Guten Morgen, liebe Freunde!' },
+      { de: '"Bubu und Dudu lesen ein Buch!"', en: 'Bubu and Dudu are reading a book! 📖', speech: 'Bubu und Dudu lesen ein Buch!' },
+      { de: '"Eins, zwei, drei — Zauberei!"', en: 'One, two, three — magic! ✨', speech: 'Eins, zwei, drei, Zauberei!' }
+    ];
+    let currentPhraseIndex = 0;
+
+    function cycleHeroPhrase() {
+      currentPhraseIndex = (currentPhraseIndex + 1) % heroPhrases.length;
+      const item = heroPhrases[currentPhraseIndex];
+      document.getElementById('heroPhraseDe').textContent = item.de;
+      document.getElementById('heroPhraseEn').textContent = item.en;
+      speakGerman(item.speech, item.en);
+    }
+
+    // LEVEL EXPLORER DATA (A1, A2, B1 matching the book cover in logo)
+    const levelsData = {
+      A1: {
+        badge: 'Level A1 • Beginner Sprouts (Ages 4–6)',
+        title: 'First Words, Animal Songs & Everyday Greetings',
+        desc: 'Start with zero German knowledge! Bubu & Dudu introduce colors, numbers 1–20, family members, cute animals, and polite greetings through animated picture books.',
+        landmark: '🎈 Rainbow Meadow & Teddy Picnic',
+        colorClass: 'bg-pastelYellow',
+        sampleWords: [
+          { emoji: '🐼', de: 'Der Panda', en: 'The Panda' },
+          { emoji: '🍎', de: 'Der Apfel', en: 'The Apple' },
+          { emoji: '☀️', de: 'Guten Morgen', en: 'Good Morning' },
+          { emoji: '🌈', de: 'Der Regenbogen', en: 'The Rainbow' }
+        ],
+        milestones: [
+          'Sing the German Alphabet & Phonics Song with Dudu',
+          'Count 1 to 20 with Pretzels and Golden Stars',
+          'Introduce yourself: "Ich heiße..." & "Wie geht\'s?"'
+        ]
+      },
+      A2: {
+        badge: 'Level A2 • Berlin Explorers (Ages 7–9)',
+        title: 'Full Sentences, Travel Quests & The Brandenburg Gate',
+        desc: 'Pack your backpack with Bubu & Dudu! Visit the Brandenburg Gate shown on our logo, order bakery treats in German, tell time, and read short chapter dialogues.',
+        landmark: '🏛️ Brandenburger Tor (Berlin Adventure)',
+        colorClass: 'bg-pastelPink',
+        sampleWords: [
+          { emoji: '🏛️', de: 'Das Tor', en: 'The Gate' },
+          { emoji: '🥨', de: 'Die Brezel', en: 'The Pretzel' },
+          { emoji: '🚲', de: 'Das Fahrrad', en: 'The Bicycle' },
+          { emoji: '📘', de: 'Wir lesen zusammen', en: 'We read together' }
+        ],
+        milestones: [
+          'Master Der, Die & Das with Color-Coded Magic Hats',
+          'Order food at a German Bakery roleplay game',
+          'Talk about school, hobbies, weather, and seasons'
+        ]
+      },
+      B1: {
+        badge: 'Level B1 • Fairy-Tale Castle Storytellers (Ages 9–11)',
+        title: 'Read German Fairy Tales & Express Your Own Ideas',
+        desc: 'Journey to the pink and purple castle towers! Kids read rich German adventure stories, understand past-tense tales, and confidently hold conversations.',
+        landmark: '🏰 Märchenschloss (Fairy-Tale Castle)',
+        colorClass: 'bg-purple-100',
+        sampleWords: [
+          { emoji: '🏰', de: 'Das Märchenschloss', en: 'The Fairy-Tale Castle' },
+          { emoji: '👑', de: 'Es war einmal...', en: 'Once upon a time...' },
+          { emoji: '🧭', de: 'Das Abenteuer', en: 'The Adventure' },
+          { emoji: '🌟', de: 'Ich spreche fließend!', en: 'I speak fluently!' }
+        ],
+        milestones: [
+          'Read & listen to 40+ illustrated German folklore stories',
+          'Build complex sentences with "weil" (because) & past tense',
+          'Prepare for official Goethe-Zertifikat Kids exams'
+        ]
+      }
+    };
+
+    function switchLevel(levelKey) {
+      // Update tab button styles
+      ['A1', 'A2', 'B1'].forEach(k => {
+        const btn = document.getElementById('tab-' + k);
+        if (k === levelKey) {
+          btn.classList.remove('bg-white');
+          btn.classList.add('bg-sunnyGold', '-translate-y-1');
+        } else {
+          btn.classList.remove('bg-sunnyGold', '-translate-y-1');
+          btn.classList.add('bg-white');
+        }
+      });
+
+      const data = levelsData[levelKey];
+      const container = document.getElementById('levelContentContainer');
+
+      const sampleButtonsHTML = data.sampleWords.map(w => `
+        <button 
+          onclick="speakGerman('${w.de}', '${w.en}')"
+          class="bg-white hover:bg-pastelYellow/70 border-3 border-plumDark p-3.5 rounded-2xl shadow-[0_4px_0_#3E2563] flex items-center gap-3 text-left transition-transform hover:-translate-y-0.5"
+          style="border-width: 3px;"
+        >
+          <span class="text-2xl">${w.emoji}</span>
+          <div class="flex-1">
+            <div class="font-fredoka font-bold text-base text-plumDark leading-tight">${w.de}</div>
+            <div class="text-xs font-bold text-berryPink">${w.en}</div>
+          </div>
+          <span class="text-plumPrimary text-sm">🔊</span>
+        </button>
+      `).join('');
+
+      const milestonesHTML = data.milestones.map(m => `
+        <li class="flex items-start gap-2.5 text-sm sm:text-base font-bold text-plumDark">
+          <span class="w-6 h-6 rounded-full bg-mintGreen border-2 border-plumDark flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+          <span>${m}</span>
+        </li>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="${data.colorClass} border-2 border-plumDark px-3.5 py-1 rounded-full font-fredoka font-bold text-xs sm:text-sm text-plumDark">
+                ${data.badge}
+              </span>
+              <span class="bg-white border-2 border-plumDark px-3.5 py-1 rounded-full font-fredoka font-bold text-xs sm:text-sm text-plumPrimary">
+                ${data.landmark}
+              </span>
+            </div>
+
+            <h3 class="font-fredoka font-bold text-2xl sm:text-4xl text-plumDark leading-tight">
+              ${data.title}
+            </h3>
+
+            <p class="text-plumDark/80 font-semibold text-base sm:text-lg leading-relaxed">
+              ${data.desc}
+            </p>
+
+            <div class="bg-white/80 rounded-2xl p-5 border-2 border-plumDark space-y-3">
+              <div class="font-fredoka font-bold text-base text-plumPrimary">
+                ✨ What Your Child Will Master in ${levelKey}:
+              </div>
+              <ul class="space-y-2.5">
+                ${milestonesHTML}
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-3xl border-3 border-plumDark shadow-[0_6px_0_#3E2563] space-y-4" style="border-width: 3px;">
+            <div class="flex items-center justify-between">
+              <span class="font-fredoka font-bold text-lg text-plumDark">
+                🔊 Tap ${levelKey} Sample Phrases:
+              </span>
+              <span class="text-xs font-extrabold bg-pastelPink text-berryPink px-2.5 py-1 rounded-full border border-berryPink">
+                Try Audio
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+              ${sampleButtonsHTML}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // FLASHCARD SOUNDBOARD DATA
+    const flashcardsData = [
+      { id: 1, category: 'animals', emoji: '🐼', article: 'der', de: 'Der Panda', phonetic: 'dehr PAHN-dah', en: 'The Panda', example: 'Bubu ist ein lieber Panda.', bg: 'bg-pastelPink' },
+      { id: 2, category: 'animals', emoji: '🐻', article: 'der', de: 'Der Teddybär', phonetic: 'dehr TEH-dee-bair', en: 'The Teddy Bear', example: 'Dudu ist ein brauner Bär.', bg: 'bg-pastelYellow' },
+      { id: 3, category: 'magic', emoji: '🏰', article: 'das', de: 'Das Schloss', phonetic: 'dahs shlohs', en: 'The Castle', example: 'Das Schloss ist groß und rosa.', bg: 'bg-purple-100' },
+      { id: 4, category: 'magic', emoji: '🌈', article: 'der', de: 'Der Regenbogen', phonetic: 'dehr RAY-gen-boh-gen', en: 'The Rainbow', example: 'Ein bunter Regenbogen am Himmel!', bg: 'bg-skyBg' },
+      { id: 5, category: 'treats', emoji: '🥨', article: 'die', de: 'Die Brezel', phonetic: 'dee BRET-zel', en: 'The Pretzel', example: 'Dudu isst eine warme Brezel.', bg: 'bg-pastelYellow' },
+      { id: 6, category: 'treats', emoji: '🍓', article: 'die', de: 'Die Erdbeere', phonetic: 'dee AIRD-bair-eh', en: 'The Strawberry', example: 'Die Erdbeere ist süß und rot.', bg: 'bg-pastelPink' },
+      { id: 7, category: 'magic', emoji: '📘', article: 'das', de: 'Das Buch', phonetic: 'dahs bookh', en: 'The Book', example: 'Wir lesen ein deutsches Buch.', bg: 'bg-skyBg' },
+      { id: 8, category: 'animals', emoji: '🦋', article: 'der', de: 'Der Schmetterling', phonetic: 'dehr SHMEH-ter-ling', en: 'The Butterfly', example: 'Der Schmetterling fliegt hoch!', bg: 'bg-purple-100' }
+    ];
+
+    function renderFlashcards(filter = 'all') {
+      const grid = document.getElementById('flashcardGrid');
+      const filtered = filter === 'all' ? flashcardsData : flashcardsData.filter(c => c.category === filter);
+
+      grid.innerHTML = filtered.map(card => {
+        // Color-coded article badge (der = blue, die = pink, das = green)
+        const articleBadgeColor = card.article === 'der' 
+          ? 'bg-blue-100 text-blue-900 border-blue-900' 
+          : card.article === 'die' 
+          ? 'bg-pink-100 text-pink-900 border-pink-900' 
+          : 'bg-emerald-100 text-emerald-900 border-emerald-900';
+
+        return `
+          <div class="perspective-1000 h-72 cursor-pointer group" onclick="flipAndSpeakCard(this, '${card.de}', '${card.en}', '${card.example}')">
+            <div class="card-inner relative w-full h-full transform-style-3d">
+              
+              <!-- FRONT OF CARD -->
+              <div class="backface-hidden absolute inset-0 sticker-card ${card.bg} p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-full border-2 ${articleBadgeColor}">
+                    ${card.article}
+                  </span>
+                  <span class="w-9 h-9 rounded-full bg-white border-2 border-plumDark flex items-center justify-center text-sm shadow-sm group-hover:scale-110 transition-transform">
+                    🔊
+                  </span>
+                </div>
+
+                <div class="text-center my-auto">
+                  <div class="text-6xl mb-3 select-none group-hover:scale-110 transition-transform">${card.emoji}</div>
+                  <h3 class="font-fredoka font-bold text-2xl text-plumDark">${card.de}</h3>
+                  <p class="text-xs font-bold text-plumPrimary mt-0.5">[${card.phonetic}]</p>
+                </div>
+
+                <div class="text-center">
+                  <span class="inline-block bg-white/90 border-2 border-plumDark px-3 py-1 rounded-full text-xs font-fredoka font-bold text-plumDark">
+                    Tap to Flip & Hear ↻
+                  </span>
+                </div>
+              </div>
+
+              <!-- BACK OF CARD -->
+              <div class="backface-hidden rotate-y-180 absolute inset-0 sticker-card bg-white p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="bg-pastelYellow border-2 border-plumDark px-2.5 py-0.5 rounded-full font-fredoka font-bold text-xs text-plumDark">
+                    ⭐ +1 Star!
+                  </span>
+                  <span class="text-2xl">${card.emoji}</span>
+                </div>
+
+                <div class="text-center my-auto space-y-2">
+                  <div class="text-xs font-extrabold uppercase text-berryPink tracking-wide">English Meaning</div>
+                  <div class="font-fredoka font-bold text-2xl text-plumDark">${card.en}</div>
+                  <div class="p-2.5 rounded-xl bg-skyBg border-2 border-plumDark text-xs font-bold text-plumDark">
+                    "${card.example}"
+                  </div>
+                </div>
+
+                <button 
+                  onclick="event.stopPropagation(); speakGerman('${card.example}', '${card.en}')"
+                  class="w-full py-2 rounded-xl bg-sunnyGold border-2 border-plumDark font-fredoka font-bold text-xs text-plumDark flex items-center justify-center gap-1.5 shadow-[0_3px_0_#3E2563]"
+                >
+                  <span>🔊 Hear Full Sentence</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function flipAndSpeakCard(cardElement, deWord, enWord, exampleSentence) {
+      const inner = cardElement.querySelector('.card-inner');
+      const isFlipped = inner.classList.toggle('flipped');
+      if (isFlipped) {
+        speakGerman(deWord, enWord);
+        addStars(1);
+      } else {
+        speakGerman(deWord, enWord);
+      }
+    }
+
+    function filterCards(category) {
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.classList.remove('bg-white', 'text-plumDark');
+          btn.classList.add('bg-berryPink', 'text-white');
+        } else {
+          btn.classList.remove('bg-berryPink', 'text-white');
+          btn.classList.add('bg-white', 'text-plumDark');
+        }
+      });
+      renderFlashcards(category);
+    }
+
+    // INTERACTIVE 3-QUESTION MINI-QUIZ MODAL
+    const quizQuestions = [
+      {
+        question: 'Bubu & Dudu are reading together! What is the German word for "The Book"?',
+        speech: 'Das Buch',
+        options: [
+          { emoji: '📘', text: 'Das Buch', correct: true },
+          { emoji: '🚲', text: 'Das Fahrrad', correct: false },
+          { emoji: '🍎', text: 'Der Apfel', correct: false }
+        ]
+      },
+      {
+        question: 'Look above Bubu & Dudu in the logo! What is "The Rainbow" in German?',
+        speech: 'Der Regenbogen',
+        options: [
+          { emoji: '🥨', text: 'Die Brezel', correct: false },
+          { emoji: '🌈', text: 'Der Regenbogen', correct: true },
+          { emoji: '🌙', text: 'Der Mond', correct: false }
+        ]
+      },
+      {
+        question: 'How do Bubu & Dudu say "Good Morning" in German?',
+        speech: 'Guten Morgen',
+        options: [
+          { emoji: '☀️', text: 'Guten Morgen!', correct: true },
+          { emoji: '🦋', text: 'Schmetterling!', correct: false },
+          { emoji: '🍓', text: 'Erdbeere!', correct: false }
+        ]
+      }
+    ];
+
+    let currentQuizIndex = 0;
+
+    function openLessonModal() {
+      currentQuizIndex = 0;
+      const modal = document.getElementById('quizModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderQuizStep();
+    }
+
+    function closeLessonModal() {
+      const modal = document.getElementById('quizModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderQuizStep() {
+      const badge = document.getElementById('quizStepBadge');
+      const body = document.getElementById('quizBody');
+
+      if (currentQuizIndex >= quizQuestions.length) {
+        badge.textContent = '🎉 Wunderbar! Completed!';
+        confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
+        addStars(10);
+        speakGerman('Wunderbar! Du hast gewonnen!', 'Wonderful! You won!');
+
+        body.innerHTML = `
+          <div class="text-center py-4 space-y-4">
+            <div class="text-6xl">🏆🐼🐻</div>
+            <h4 class="font-fredoka font-bold text-3xl text-plumDark">
+              Wunderbar! You Earned +10 Golden Stars!
+            </h4>
+            <p class="text-plumDark/80 font-semibold text-base">
+              Bubu & Dudu are so proud of you! You now have <strong class="text-berryPink">${starCount} Golden Stars ⭐</strong> in your reward jar.
+            </p>
+            <div class="pt-3 flex flex-col sm:flex-row gap-3 justify-center">
+              <button onclick="currentQuizIndex = 0; renderQuizStep();" class="btn-squishy-yellow px-6 py-3 rounded-full font-fredoka font-bold text-base">
+                Play Again ↻
+              </button>
+              <button onclick="closeLessonModal()" class="btn-squishy-pink px-6 py-3 rounded-full font-fredoka font-bold text-base">
+                Keep Exploring Stories ✨
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = quizQuestions[currentQuizIndex];
+      badge.textContent = `Question ${currentQuizIndex + 1} of ${quizQuestions.length}`;
+
+      const optionsHTML = q.options.map((opt, idx) => `
+        <button 
+          onclick="handleQuizAnswer(${opt.correct}, '${opt.text}')"
+          class="w-full p-4 rounded-2xl border-3 border-plumDark bg-skyBg/50 hover:bg-pastelYellow font-fredoka font-bold text-lg text-plumDark flex items-center justify-between shadow-[0_4px_0_#3E2563] transition-all"
+          style="border-width: 3px;"
+        >
+          <span class="flex items-center gap-3">
+            <span class="text-2xl">${opt.emoji}</span>
+            <span>${opt.text}</span>
+          </span>
+          <span class="text-sm text-plumPrimary">Select →</span>
+        </button>
+      `).join('');
+
+      body.innerHTML = `
+        <div class="p-4 rounded-2xl bg-pastelPink/40 border-2 border-plumDark flex items-center justify-between gap-3">
+          <p class="font-fredoka font-bold text-lg text-plumDark">${q.question}</p>
+          <button 
+            onclick="speakGerman('${q.speech}', 'Listen to clue')"
+            class="w-11 h-11 rounded-xl bg-sunnyGold border-2 border-plumDark flex items-center justify-center shrink-0 shadow-[0_3px_0_#3E2563]"
+            title="Hear Audio Clue"
+          >
+            🔊
+          </button>
+        </div>
+        <div class="space-y-3">
+          ${optionsHTML}
+        </div>
+        <p id="quizFeedbackMsg" class="text-center font-fredoka font-bold text-base min-h-[24px]"></p>
+      `;
+    }
+
+    function handleQuizAnswer(isCorrect, chosenText) {
+      const feedback = document.getElementById('quizFeedbackMsg');
+      speakGerman(chosenText);
+
+      if (isCorrect) {
+        feedback.textContent = '🌟 Richtig! (Correct!) +2 Stars!';
+        feedback.className = 'text-center font-fredoka font-bold text-lg text-emerald-600';
+        addStars(2);
+        setTimeout(() => {
+          currentQuizIndex++;
+          renderQuizStep();
+        }, 1000);
+      } else {
+        feedback.textContent = '🙈 Fast! Try another answer!';
+        feedback.className = 'text-center font-fredoka font-bold text-lg text-berryPink';
+      }
+    }
+
+    // Parent Form Handler
+    function handleParentSignup(e) {
+      e.preventDefault();
+      const email = document.getElementById('parentEmail').value;
+      const feedback = document.getElementById('formFeedback');
+      feedback.textContent = `🎉 Dankeschön! We sent Bubu & Dudu's Free A1 German Storybook PDF to ${email}!`;
+      feedback.classList.remove('hidden');
+      document.getElementById('parentEmail').value = '';
+      confetti({ particleCount: 50, spread: 60, origin: { y: 0.75 } });
+      speakGerman('Dankeschön! Viel Spaß beim Lernen!', 'Thank you! Have fun learning!');
+    }
+
+    // Initialize Default Views on Page Load
+    window.addEventListener('DOMContentLoaded', () => {
+      switchLevel('A1');
+      renderFlashcards('all');
+    });
+  </script>
+</body>
+</html>
